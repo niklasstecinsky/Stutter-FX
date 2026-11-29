@@ -9,12 +9,16 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        plugin: [StutterFX, EchoFX]
+        include:
+          - plugin: StutterFX
+            dir: StutterFX
+          - plugin: EchoFX
+            dir: EchoFX_v1.0/EchoFX
     runs-on: windows-latest
     defaults:
       run:
         shell: bash
-        working-directory: ${{ matrix.plugin }}
+        working-directory: ${{ matrix.dir }}
     steps:
       - uses: actions/checkout@v4
 
@@ -28,4 +32,4 @@ jobs:
         uses: actions/upload-artifact@v4
         with:
           name: ${{ matrix.plugin }}-VST3-Windows
-          path: ${{ matrix.plugin }}/build/${{ matrix.plugin }}_artefacts/Release/VST3/${{ matrix.plugin }}.vst3
+          path: ${{ matrix.dir }}/build/${{ matrix.plugin }}_artefacts/Release/VST3/${{ matrix.plugin }}.vst3
